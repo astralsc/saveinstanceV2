@@ -58,6 +58,7 @@ data["Animator"]["EvaluationThrottled"] = nil
 data["MeshPart"]["PhysicsData"] = {"BinaryString"}
 data["MeshPart"]["InitialSize"] = {"Vector3"}
 data["MeshPart"]["Size"] = {"Vector3"}
+data["MeshPart"]["MeshSize"] = {"Vector3"}
 
 print(string.format("Initialized! Took %ss", tick() - timer))
 

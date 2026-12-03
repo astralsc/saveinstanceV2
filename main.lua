@@ -59,6 +59,7 @@ data["MeshPart"]["PhysicsData"] = {"BinaryString"}
 data["MeshPart"]["InitialSize"] = {"Vector3"}
 data["MeshPart"]["Size"] = {"Vector3"}
 data["MeshPart"]["MeshSize"] = {"Vector3"}
+data["MeshPart"]["RenderFidelity"] = {"Token"}
 
 print(string.format("Initialized! Took %ss", tick() - timer))
 

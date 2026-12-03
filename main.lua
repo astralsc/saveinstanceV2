@@ -1,4 +1,3 @@
-
 --<< INIT >>--
 local timer = tick()
 local api = game:GetService("HttpService"):JSONDecode(

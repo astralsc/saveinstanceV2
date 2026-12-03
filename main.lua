@@ -263,7 +263,15 @@ getgenv().saveinstance = function(list, dec)
             workspace,
             game.ReplicatedStorage,
             game.StarterGui,
-            game.Lighting
+            game.Lighting,
+            game.ServerScriptService,
+            game.ServerStorage,
+            game.StarterPlayer,
+            game.StarterPack,
+            game.SoundService,
+            game.TextChatService,
+            game.ReplicatedFirst,
+            game.MaterialService
         }
     end
 

@@ -109,8 +109,9 @@ local types = {
 
     ["TerrainData"] = function(object, prop)
         return string.format(
-            '<BinaryString name="%s"><![CDATA[%s]]></BinaryString>',
-            prop, crypt.base64.encode(gethiddenproperty(object, prop))
+            '<BinaryString name="%s">%s</BinaryString>',
+            prop,
+            crypt.base64.encode(gethiddenproperty(object, prop))
         )
     end,
 
@@ -124,16 +125,16 @@ local types = {
     ["ProtectedString"] = function(object, prop)
         if prop == "Source" and decomp and
             (object:IsA("LocalScript") or object:IsA("ModuleScript")) then
-
+    
             local success, code = pcall(decompile, object)
-
+    
             return string.format(
-                '<ProtectedString name="%s"><![CDATA[%s]]></ProtectedString>',
+                '<ProtectedString name="%s">%s</ProtectedString>',
                 prop,
-                seralize(success and code or "-- Failed to decompile!")
+                serializeCDATA(success and code or "-- Failed to decompile!")
             )
         end
-
+    
         return ""
     end,
 
@@ -179,12 +180,19 @@ local escapes = {
 
 function seralize(word)
     word = tostring(word)
-
-    for i, v in escapes do
-        word = string.gsub(word, i, v)
-    end
+    word = word:gsub("&", "&amp;")
+    word = word:gsub("<", "&lt;")
+    word = word:gsub(">", "&gt;")
+    word = word:gsub('"', "&quot;")
+    word = word:gsub("'", "&apos;")
 
     return word
+end
+
+function serializeCDATA(value)
+    value = tostring(value)
+    value = value:gsub("]]>", "]]]]><![CDATA[>")
+    return "<![CDATA[" .. value .. "]]>"
 end
 
 local stringbuilder = table.create(tableSize)

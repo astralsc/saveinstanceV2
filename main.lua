@@ -244,12 +244,12 @@ function getobj(object)
                 add(result)
             end
         end
+    end
 
-        add("</Properties>")
+    add("</Properties>")
 
-        for i, v in pairs(object:GetChildren()) do
-            getobj(v)
-        end
+    for _, child in pairs(object:GetChildren()) do
+        getobj(child)
     end
 
     add("</Item>")

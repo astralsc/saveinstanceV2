@@ -283,4 +283,5 @@ getgenv().saveinstance = function(list, dec)
     print(string.format("Saved! took %ss", tick() - timer))
 end
 
-saveinstance()
+--saveinstance()
+saveinstance(list, true)
